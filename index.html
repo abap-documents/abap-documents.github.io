@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>abap-documents</title>
+<meta name="description" content="Build documents purely in ABAP: PDF, Word, e-invoices and labels. Open-source libraries without Adobe Document Services, without a cloud service, without middleware.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f4f4;
+    --text: #1f1a1b;
+    --muted: #645b5d;
+    --line: #e6dfe0;
+    --accent: #b23c46;
+    --badge-bg: #f1e9ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171314;
+      --surface: #211b1c;
+      --text: #f1ecec;
+      --muted: #b3a8aa;
+      --line: #3a3032;
+      --accent: #ea8188;
+      --badge-bg: #2f2628;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 60rem; margin: 0 auto; padding: 0 1.5rem 4rem; }
+  a { color: var(--accent); }
+  header { padding: 4.5rem 0 3rem; text-align: center; }
+  header img { width: 7rem; height: 7rem; }
+  h1 {
+    margin: 1.25rem 0 0;
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h1 span { color: var(--accent); }
+  .lead {
+    max-width: 38rem;
+    margin: 1.25rem auto 0;
+    font-size: 1.15rem;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+  .button {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 0.5rem;
+    background: #b23c46;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .button:hover, .button:focus-visible { background: #9a323b; }
+  h2 { margin: 3rem 0 1.25rem; font-size: 1.5rem; letter-spacing: -0.01em; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface);
+  }
+  .card h3 { margin: 0; font-size: 1.15rem; }
+  .card h3 a { text-decoration: none; }
+  .card h3 a:hover, .card h3 a:focus-visible { text-decoration: underline; }
+  .card p { margin: 0.5rem 0 1rem; color: var(--muted); font-size: 0.95rem; flex: 1; }
+  .badge {
+    align-self: flex-start;
+    padding: 0.1rem 0.6rem;
+    border-radius: 1rem;
+    background: var(--badge-bg);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .badge.ready { background: #b23c46; color: #fff; }
+  .common { margin: 0; padding: 0; list-style: none; }
+  .common li { padding: 0.9rem 0; border-top: 1px solid var(--line); }
+  .common li:last-child { border-bottom: 1px solid var(--line); }
+  .common strong { display: block; }
+  .common span { color: var(--muted); }
+  code { font-size: 0.9em; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.svg" alt="">
+    <h1>Build Documents <span>Purely in ABAP</span></h1>
+    <p class="lead">PDF, Word, e-invoices and labels. Open-source libraries that write and read
+      documents in plain ABAP&nbsp;&ndash; without Adobe Document Services, without a cloud service,
+      without middleware.</p>
+    <a class="button" href="https://github.com/abap-documents">View on GitHub</a>
+  </header>
+
+  <section aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    <ul class="grid">
+      <li><div class="card">
+        <h3><a href="https://github.com/abap-util/abap-pdf">abap-pdf</a></h3>
+        <p>PDF forms, tables, barcodes, PDF/A, ZUGFeRD files, a start from an Adobe form.</p>
+        <span class="badge ready">Available</span>
+      </div></li>
+      <li><div class="card">
+        <h3><a href="https://github.com/abap-documents/abap-einvoice">abap-einvoice</a></h3>
+        <p>Create, read and validate e-invoices: XRechnung, ZUGFeRD and Factur-X.</p>
+        <span class="badge">In work</span>
+      </div></li>
+      <li><div class="card">
+        <h3><a href="https://github.com/abap-documents/abap-docx">abap-docx</a></h3>
+        <p>Word documents: fill templates, create, read.</p>
+        <span class="badge">Planned</span>
+      </div></li>
+      <li><div class="card">
+        <h3>abap-label</h3>
+        <p>Labels for label printers.</p>
+        <span class="badge">Planned</span>
+      </div></li>
+      <li><div class="card">
+        <h3>abap-chart</h3>
+        <p>Charts as SVG.</p>
+        <span class="badge">Planned</span>
+      </div></li>
+      <li><div class="card">
+        <h3><a href="https://github.com/abap-documents/samples">samples</a></h3>
+        <p>Sample programs for all of them.</p>
+        <span class="badge">In work</span>
+      </div></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="common">
+    <h2 id="common">What they have in common</h2>
+    <ul class="common">
+      <li><strong>Plain ABAP</strong>
+        <span>One pull with abapGit, no dependency to install first.</span></li>
+      <li><strong>Every release</strong>
+        <span>ABAP Cloud and Standard ABAP from 7.50 on; a branch <code>702</code> for older systems.</span></li>
+      <li><strong>Checked without an SAP system</strong>
+        <span>Every change is linted and its unit tests run in a workflow; the files the libraries
+          write are checked by the reference validators of their formats.</span></li>
+      <li><strong>MIT licence</strong>
+        <span>Free to use, also in commercial products.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <a href="https://github.com/abap-documents">github.com/abap-documents</a>
+  </footer>
+</main>
+</body>
+</html>
