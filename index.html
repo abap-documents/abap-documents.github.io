@@ -64,6 +64,10 @@
     text-decoration: none;
   }
   .button:hover, .button:focus-visible { background: #9a323b; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
+  .actions .button { margin-top: 0; }
+  .button.secondary { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+  .button.secondary:hover, .button.secondary:focus-visible { background: var(--badge-bg); }
   h2 { margin: 3rem 0 1.25rem; font-size: 1.5rem; letter-spacing: -0.01em; }
   .grid {
     display: grid;
@@ -113,7 +117,10 @@
     <p class="lead">PDF, Word, e-invoices and labels. Open-source libraries that write and read
       documents in plain ABAP&nbsp;&ndash; without a form server, without a cloud service,
       without middleware.</p>
-    <a class="button" href="https://github.com/abap-documents">View on GitHub</a>
+    <div class="actions">
+      <a class="button" href="https://abap-documents.github.io/docs/">Read the documentation</a>
+      <a class="button secondary" href="https://github.com/abap-documents">View on GitHub</a>
+    </div>
   </header>
 
   <section aria-labelledby="projects">
@@ -165,6 +172,7 @@
   </section>
 
   <footer>
+    <a href="https://abap-documents.github.io/docs/">Documentation</a> &middot;
     <a href="https://github.com/abap-documents">github.com/abap-documents</a>
   </footer>
 </main>
