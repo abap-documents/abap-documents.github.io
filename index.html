@@ -36,7 +36,11 @@
   }
   main { max-width: 60rem; margin: 0 auto; padding: 0 1.5rem 4rem; }
   a { color: var(--accent); }
-  header { padding: 4.5rem 0 3rem; text-align: center; }
+  .family { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; padding: 1.25rem 0; font-size: 0.95rem; }
+  .family a { color: var(--muted); font-weight: 500; text-decoration: none; border-bottom: 2px solid transparent; }
+  .family a:hover, .family a:focus-visible { color: var(--accent); }
+  .family a[aria-current="page"] { color: var(--text); font-weight: 600; border-bottom-color: var(--accent); }
+  header { padding: 2.5rem 0 3rem; text-align: center; }
   header img { width: 7rem; height: 7rem; }
   h1 {
     margin: 1.25rem 0 0;
@@ -118,6 +122,11 @@
 </head>
 <body>
 <main>
+  <nav class="family" aria-label="Projects">
+    <a href="https://abap2ui5.github.io/">abap2UI5</a>
+    <a href="https://cap2ui5.github.io/">cap2UI5</a>
+    <a href="https://abap-documents.github.io/" aria-current="page">abap-documents</a>
+  </nav>
   <header>
     <img src="logo.svg" alt="">
     <h1>Build Documents <span>Purely in ABAP</span></h1>
