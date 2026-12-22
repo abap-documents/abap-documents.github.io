@@ -125,6 +125,14 @@
   #packages {columns: 2 17rem}
   #packages li {margin-bottom:.4rem;break-inside:avoid}
   [hidden] {display:none!important}
+  #trial {display:flex;flex-wrap:wrap;gap:1rem;align-items:center;background:var(--surface);padding:1rem;border-radius:.6rem;margin-bottom:1.2rem}
+  #trial input{width:7rem}
+  #trial button{font:inherit;margin:0;cursor:pointer;border:none}
+  #trial output{flex:1 1 100%;font-weight:600}
+  #trial a{margin-right:1rem}
+  table{width:100%;border-collapse:collapse}
+  th,td{border-bottom:1px solid var(--line);padding:.5rem;text-align:left}
+  #versions{columns:2 18rem}#versions li{break-inside:avoid}
 </style>
 </head>
 <body>
@@ -154,6 +162,13 @@
     <p>Enter two pumps at EUR 123.45 each. At 19% VAT the total is EUR 293.81.
     <a href="/app-document-studio/projects.html?template=quotation-ready">Try your own example</a>
     and compare PDF, XML, Word, HTML, SVG and ZPL. Use synthetic data only.</p>
+    <form id="trial">
+      <label>Pumps <input id="qty" type="number" step="1" min="1" max="9999" required value="2"></label>
+      <label>EUR each <input id="price" type="number" step=".01" min=".01" max="999999" required value="123.45"></label>
+      <button class="button" type="submit">Generate with ABAP</button>
+      <output id="trial-status">Fixed sample details · 19% VAT</output>
+      <div id="downloads"></div>
+    </form>
     <label>Install with abapGit
       <select id="task"><option value="order">Six order documents</option>
       <option value="mapping">Map SAP rows</option><option value="output">Queue deliveries</option>
@@ -167,7 +182,7 @@
   </section>
   <section aria-labelledby="tools">
     <h2 id="tools">Document tools</h2>
-    <label>Find a tool <input type="search" id="search" placeholder="Word, invoice, label…"></label> <output id="count"></output>
+    <label>Search tools, examples and libraries <input type="search" id="search" placeholder="Word, invoice, label…"></label> <output id="count"></output>
     <p>Try the browser demos with sample data. <a href="/docs/get-started/apps.html">Installation and compatibility</a></p>
     <ul class="grid gallery">
       <li><div class="card"><h3><a href="/app-document-studio/">Document Studio</a></h3><p>Open tools, star templates and compare German and English text.</p></div></li>
@@ -233,6 +248,9 @@
   <section aria-labelledby="projects">
     <h2 id="projects">Libraries and examples</h2>
     <ul class="grid">
+      <li><div class="card"><h3><a href="https://github.com/abap-documents/abap-business-documents">abap-business-documents</a></h3><p>Render six files from one invoice model.</p></div></li>
+      <li><div class="card"><h3><a href="https://github.com/abap-documents/abap-sap-integration">abap-sap-integration</a></h3><p>Map authorized rows to invoice positions.</p></div></li>
+      <li><div class="card"><h3><a href="https://github.com/abap-documents/abap-output">abap-output</a></h3><p>Queue files for delivery through your own adapters.</p></div></li>
       <li><div class="card">
         <h3><a href="https://github.com/abap-documents/abap-pdf">abap-pdf</a></h3>
         <p>PDF forms, tables, barcodes, PDF/A with a built-in font, ZUGFeRD files, a start from an Adobe form.</p>
@@ -276,6 +294,13 @@
     </ul>
   </section>
 
+  <section aria-labelledby="bench">
+    <h2 id="bench">Sample rendering times</h2>
+    <p>One synthetic order per size, six files per order. Node 22 ran the transpiled ABAP on a GitHub runner. The first call includes initialization costs. These observations cannot predict SAP performance.</p>
+    <table><thead><tr><th>Lines</th><th>Render time</th><th>Combined bytes</th></tr></thead><tbody><tr><td>1</td><td>207.5 ms</td><td>12,082</td></tr><tr><td>10</td><td>110.5 ms</td><td>26,618</td></tr><tr><td>30</td><td>108.7 ms</td><td>58,925</td></tr></tbody></table>
+    <p><a href="https://github.com/abap-documents/integration-tests/actions/runs/51081423767">Test run</a> · <a href="https://github.com/abap-documents/integration-tests/blob/main/releases.json">Tested versions</a></p>
+    <details><summary>Latest releases by repository</summary><ul id="versions"></ul></details>
+  </section>
   <section aria-labelledby="common">
     <h2 id="common">What they have in common</h2>
     <ul class="common">
