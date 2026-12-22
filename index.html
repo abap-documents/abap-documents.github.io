@@ -121,6 +121,10 @@
   .preview {display:block;width:100%;height:14rem;object-fit:contain;object-position:top;background:white;border-radius:.4rem;margin-bottom:1rem}
   .gallery code {overflow-wrap:anywhere;display:block;margin-bottom:1rem}
   .gallery {grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+  input,select {font:inherit;color:inherit;background:transparent;padding:.55rem .8rem;border:1px solid currentColor;border-radius:.5rem;margin:.25rem .4rem}
+  #packages {columns: 2 17rem}
+  #packages li {margin-bottom:.4rem;break-inside:avoid}
+  [hidden] {display:none!important}
 </style>
 </head>
 <body>
@@ -145,8 +149,25 @@
     </div>
   </header>
 
+  <section aria-labelledby="install">
+    <h2 id="install">Start with an order</h2>
+    <p>Enter two pumps at EUR 123.45 each. At 19% VAT the total is EUR 293.81.
+    <a href="/app-document-studio/projects.html?template=quotation-ready">Try your own example</a>
+    and compare PDF, XML, Word, HTML, SVG and ZPL. Use synthetic data only.</p>
+    <label>Install with abapGit
+      <select id="task"><option value="order">Six order documents</option>
+      <option value="mapping">Map SAP rows</option><option value="output">Queue deliveries</option>
+      <option value="full">Order with mapping and delivery</option><option value="excel">Excel</option></select>
+    </label>
+    <label>Target <select id="target"><option value="">Standard 7.50+ or Cloud</option><option value="-702">Standard 7.02–7.40</option></select></label>
+    <ol id="packages"></ol>
+    <p id="advice"></p>
+    <p><a href="/docs/get-started/business.html">Data flow</a> · <a href="/docs/get-started/de.html">Schnellstart auf Deutsch</a> ·
+    <a href="/docs/get-started/releases.html">Versions</a> · <a href="https://github.com/abap-documents/integration-tests">Integration checks</a></p>
+  </section>
   <section aria-labelledby="tools">
     <h2 id="tools">Document tools</h2>
+    <label>Find a tool <input type="search" id="search" placeholder="Word, invoice, label…"></label> <output id="count"></output>
     <p>Try the browser demos with sample data. <a href="/docs/get-started/apps.html">Installation and compatibility</a></p>
     <ul class="grid gallery">
       <li><div class="card"><h3><a href="/app-document-studio/">Document Studio</a></h3><p>Open tools, star templates and compare German and English text.</p></div></li>
@@ -279,6 +300,10 @@
     <a href="https://abap-documents.github.io/docs/">Documentation</a> &middot;
     <a href="https://github.com/abap-documents">github.com/abap-documents</a>
   </footer>
+  <p><a href="https://github.com/abap-documents/.github/discussions">Discussions</a> ·
+  <a href="https://github.com/abap-documents/.github/blob/main/ROADMAP.md">Roadmap</a> ·
+  <a href="https://github.com/abap-documents/.github/blob/main/SECURITY.md">Report a security issue</a></p>
 </main>
+<script defer src="install.js"></script>
 </body>
 </html>
