@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>abap-documents</title>
-<meta name="description" content="Build documents purely in ABAP: PDF, Word, e-invoices and labels. Open-source libraries without a form server, without a cloud service, without middleware.">
+<meta name="description" content="Build documents purely in ABAP: PDF, Word, e-invoices, charts and labels. Open-source libraries without a form server, without a cloud service, without middleware.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
   :root {
@@ -118,6 +118,8 @@
   .common span { color: var(--muted); }
   code { font-size: 0.9em; }
   footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; text-align: center; }
+  .preview {display:block;width:100%;height:14rem;object-fit:contain;object-position:top;background:white;border-radius:.4rem;margin-bottom:1rem}
+  .gallery {grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
 </style>
 </head>
 <body>
@@ -132,7 +134,7 @@
   <header>
     <img src="logo.svg" alt="">
     <h1>Build Documents <span>Purely in ABAP</span></h1>
-    <p class="lead">PDF, Word, e-invoices and labels. Open-source libraries that write and read
+    <p class="lead">PDF, Word, e-invoices, charts and labels. Open-source libraries that write and read
       documents in plain ABAP&nbsp;&ndash; without a form server, without a cloud service,
       without middleware.</p>
     <div class="actions">
@@ -140,6 +142,31 @@
       <a class="button secondary" href="https://github.com/abap-documents">View on GitHub</a>
     </div>
   </header>
+
+  <section aria-labelledby="gallery">
+    <h2 id="gallery">From ABAP to document</h2>
+    <ul class="grid gallery">
+      <li><div class="card">
+        <img class="preview" src="examples/chart.png" alt="Revenue chart and table">
+        <h3><a href="https://github.com/abap-documents/samples/blob/6882626638b9c37581a92340ab48d7d4c6a38f11/src/zabapdoc_cl_adoc_smp_chart.clas.abap">Quarterly report</a></h3>
+        <p>PDF · abap-chart + abap-pdf</p>
+        <span>View ABAP source ↗</span>
+      </div></li>
+      <li><div class="card">
+        <img class="preview" src="examples/docx.png" alt="Word document with order lines">
+        <h3><a href="https://github.com/abap-documents/samples/blob/6882626638b9c37581a92340ab48d7d4c6a38f11/src/zabapdoc_cl_adoc_smp_docx.clas.abap">Order confirmation</a></h3>
+        <p>Word · abap-docx</p>
+        <span>View ABAP source ↗</span>
+      </div></li>
+      <li><div class="card">
+        <img class="preview" src="examples/label-preview.png" alt="Shipping label with QR and GS1 codes">
+        <h3><a href="https://github.com/abap-documents/samples/blob/6882626638b9c37581a92340ab48d7d4c6a38f11/src/zabapdoc_cl_adoc_smp_label.clas.abap">Shipping label</a></h3>
+        <p>ZPL · abap-label</p>
+        <span>View ABAP source ↗</span>
+      </div></li>
+    </ul>
+    <p>In development · <a href="https://github.com/abap-documents/playground">Interactive playground</a> · <a href="https://github.com/abap-documents/templates">Word templates</a> · <a href="https://github.com/abap-documents/abap-html">HTML email</a></p>
+  </section>
 
   <section aria-labelledby="projects">
     <h2 id="projects">Projects</h2>
