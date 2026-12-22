@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>abap-documents</title>
-<meta name="description" content="Build documents purely in ABAP: PDF, Word, e-invoices and labels. Open-source libraries without a form server, without a cloud service, without middleware.">
+<meta name="description" content="Build documents purely in ABAP: PDF, Word, e-invoices, charts, labels and HTML. Open-source libraries without a form server, without a cloud service, without middleware.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
   :root {
@@ -118,6 +118,9 @@
   .common span { color: var(--muted); }
   code { font-size: 0.9em; }
   footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; text-align: center; }
+  .preview {display:block;width:100%;height:14rem;object-fit:contain;object-position:top;background:white;border-radius:.4rem;margin-bottom:1rem}
+  .gallery code {overflow-wrap:anywhere;display:block;margin-bottom:1rem}
+  .gallery {grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
 </style>
 </head>
 <body>
@@ -132,14 +135,64 @@
   <header>
     <img src="logo.svg" alt="">
     <h1>Build Documents <span>Purely in ABAP</span></h1>
-    <p class="lead">PDF, Word, e-invoices and labels. Open-source libraries that write and read
+    <p class="lead">PDF, Word, e-invoices, charts, labels and HTML. Open-source libraries that write and read
       documents in plain ABAP&nbsp;&ndash; without a form server, without a cloud service,
       without middleware.</p>
     <div class="actions">
       <a class="button" href="https://abap-documents.github.io/docs/">Read the documentation</a>
-      <a class="button secondary" href="https://github.com/abap-documents">View on GitHub</a>
+      <a class="button secondary" href="/playground/">Try the playground</a>
+      <a class="button secondary" href="/app-pdf-form-editor/?app_start=z2ui5_cl_pdf_editor">Open the PDF editor</a>
     </div>
   </header>
+
+  <section aria-labelledby="gallery">
+    <h2 id="gallery">From ABAP to document</h2>
+    <ul class="grid gallery">
+      <li><div class="card">
+        <img class="preview" src="examples/zugferd.png" alt="Invoice with embedded XML preview">
+        <h3><a href="https://github.com/abap-documents/samples/blob/6882626638b9c37581a92340ab48d7d4c6a38f11/src/zabapdoc_cl_adoc_smp_zugferd.clas.abap">Invoice with embedded XML</a></h3>
+        <p>ZUGFeRD · PDF/A</p>
+        <code>DATA(file) = zabapdoc_cl_adoc_smp_zugferd=&gt;run( ).</code>
+        <span>View ABAP source ↗</span>
+      </div></li>
+      <li><div class="card">
+        <img class="preview" src="examples/delivery.png" alt="Delivery note preview">
+        <h3><a href="https://github.com/abap-documents/samples/blob/6882626638b9c37581a92340ab48d7d4c6a38f11/src/zabapdoc_cl_adoc_smp_delivery.clas.abap">Delivery note</a></h3>
+        <p>PDF · Table over multiple pages</p>
+        <code>DATA(file) = zabapdoc_cl_adoc_smp_delivery=&gt;run( ).</code>
+        <span>View ABAP source ↗</span>
+      </div></li>
+      <li><div class="card">
+        <img class="preview" src="examples/docx.png" alt="Order confirmation preview">
+        <h3><a href="https://github.com/abap-documents/samples/blob/6882626638b9c37581a92340ab48d7d4c6a38f11/src/zabapdoc_cl_adoc_smp_docx.clas.abap">Order confirmation</a></h3>
+        <p>Word · Repeating rows</p>
+        <code>DATA(file) = zabapdoc_cl_adoc_smp_docx=&gt;run( ).</code>
+        <span>View ABAP source ↗</span>
+      </div></li>
+      <li><div class="card">
+        <img class="preview" src="examples/label-preview.png" alt="Shipping label preview">
+        <h3><a href="https://github.com/abap-documents/samples/blob/6882626638b9c37581a92340ab48d7d4c6a38f11/src/zabapdoc_cl_adoc_smp_label.clas.abap">Shipping label</a></h3>
+        <p>ZPL · GS1-128 and QR</p>
+        <code>DATA(file) = zabapdoc_cl_adoc_smp_label=&gt;run( ).</code>
+        <span>View ABAP source ↗</span>
+      </div></li>
+      <li><div class="card">
+        <img class="preview" src="examples/chart.png" alt="Quarterly report preview">
+        <h3><a href="https://github.com/abap-documents/samples/blob/6882626638b9c37581a92340ab48d7d4c6a38f11/src/zabapdoc_cl_adoc_smp_chart.clas.abap">Quarterly report</a></h3>
+        <p>PDF · SVG chart and table</p>
+        <code>DATA(file) = zabapdoc_cl_adoc_smp_chart=&gt;run( ).</code>
+        <span>View ABAP source ↗</span>
+      </div></li>
+      <li><div class="card">
+        <img class="preview" src="examples/letter.png" alt="Business letter preview">
+        <h3><a href="https://github.com/abap-documents/samples/blob/6882626638b9c37581a92340ab48d7d4c6a38f11/src/zabapdoc_cl_adoc_smp_letter.clas.abap">Business letter</a></h3>
+        <p>PDF · Headers and footers</p>
+        <code>DATA(file) = zabapdoc_cl_adoc_smp_letter=&gt;run( ).</code>
+        <span>View ABAP source ↗</span>
+      </div></li>
+    </ul>
+    <p><a href="https://github.com/abap-documents/templates">Download document templates</a> · <a href="https://github.com/abap-documents/app-pdf-form-editor">Install the PDF editor</a></p>
+  </section>
 
   <section aria-labelledby="projects">
     <h2 id="projects">Projects</h2>
@@ -170,6 +223,11 @@
         <span class="badge">First version</span>
       </div></li>
       <li><div class="card">
+        <h3><a href="https://github.com/abap-documents/abap-html">abap-html</a></h3>
+        <p>HTML email bodies and reports with encoded text and inline styles.</p>
+        <span class="badge">First version</span>
+      </div></li>
+      <li><div class="card">
         <h3><a href="https://github.com/abap-documents/samples">samples</a></h3>
         <p>Nine sample programs that use the libraries.</p>
         <span class="badge ready">Available</span>
@@ -187,6 +245,14 @@
       <li><strong>MIT licence</strong>
         <span>Free to use, also in commercial products.</span></li>
     </ul>
+  </section>
+
+  <section aria-labelledby="excel">
+    <h2 id="excel">Excel workbooks</h2>
+    <p>To read and generate XLSX files, use <a href="https://github.com/abap2xlsx/abap2xlsx">abap2xlsx</a>.
+      This independent project provides its own
+      <a href="https://abap2xlsx.github.io/abap2xlsx/abapGit-installation">installation guide</a>
+      and <a href="https://github.com/abap2xlsx/demos">Excel demos</a>.</p>
   </section>
 
   <footer>
