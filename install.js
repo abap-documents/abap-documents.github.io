@@ -27,9 +27,42 @@ function update(){
  }));
 }
 task.onchange=target.onchange=update;update();
-const cards=[...document.querySelectorAll('section[aria-labelledby="tools"] li')];
+const cards=[...document.querySelectorAll('section .grid li')];
 byId('search').oninput=()=>{
  const q=byId('search').value.trim().toLowerCase();
  cards.forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q));
- byId('count').textContent=cards.filter(c=>!c.hidden).length+' tools';
+ byId('count').textContent=cards.filter(c=>!c.hidden).length+' results';
+};
+for(const repo of ["abap-business-documents", "abap-chart", "abap-docx", "abap-einvoice", "abap-html", "abap-label", "abap-output", "abap-pdf", "abap-sap-integration", "abap-textblocks", "app-chart-editor", "app-document-studio", "app-docx-template-editor", "app-einvoice-viewer", "app-html-editor", "app-label-editor", "app-pdf-form-editor", "app-textblock-editor", "integration-tests", "playground", "samples", "templates"]){
+ const li=document.createElement("li"),a=document.createElement("a");
+ a.href="https://github.com/abap-documents/"+repo+"/releases/latest";
+ a.textContent=repo;li.append(a);byId("versions").append(li);
+}
+let files=[],generation=0;
+function clearFiles(){
+ generation++;
+ files.forEach(u=>URL.revokeObjectURL(u));files=[];
+ byId("downloads").replaceChildren();
+ byId("trial-status").textContent="Fixed sample details · 19% VAT";
+}
+byId("trial").oninput=clearFiles;
+byId("trial").onsubmit=async event=>{
+ event.preventDefault();clearFiles();
+ const n=generation,qty=byId("qty").valueAsNumber,price=byId("price").valueAsNumber;
+ const status=byId("trial-status");
+ status.textContent="Rendering six files in this browser…";
+ try{
+   const {make}=await import("/app-document-studio/business.js");
+   const result=await make({number:"DEMO-42",seller:"Example AG",buyer:"North GmbH",items:[["Pump",qty,price]]});
+   if(n!==generation)return;
+   const xml=new DOMParser().parseFromString(new TextDecoder().decode(result.xml),"application/xml");
+   const total=xml.getElementsByTagNameNS("*","DuePayableAmount")[0].textContent;
+   status.textContent="Amount due "+total+" EUR · Sample output only";
+   for(const [kind,data] of Object.entries(result)){
+     const a=document.createElement("a");
+     a.download="demo."+kind;a.textContent=kind.toUpperCase();
+     a.href=URL.createObjectURL(new Blob([data]));files.push(a.href);
+     byId("downloads").append(a);
+   }
+ }catch{if(n===generation)status.textContent="Could not render. Try the Studio link above."}
 };
