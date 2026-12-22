@@ -133,6 +133,12 @@
   table{width:100%;border-collapse:collapse}
   th,td{border-bottom:1px solid var(--line);padding:.5rem;text-align:left}
   #versions{columns:2 18rem}#versions li{break-inside:avoid}
+#packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1.25rem}
+#packs article{border:1px solid var(--line);border-radius:12px;padding:1rem;background:var(--surface)}
+#packs img{display:block;width:100%;aspect-ratio:210/297;object-fit:contain;background:white;margin-bottom:.75rem}
+#packs h3{margin:.5rem 0;overflow-wrap:anywhere}#packs a{margin-right:.5rem}#packs article[hidden]{display:none}
+#news{background:var(--surface);padding:1.25rem;border-left:5px solid var(--accent)}
+#news h2{margin-top:0}#versions{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -157,6 +163,10 @@
     </div>
   </header>
 
+  <section id="news"><h2>What’s new</h2>
+    <p>Design a brand profile, edit quantities and tax rates, compare revisions and download a project with an ABAP example. Try a quotation first, then switch to an invoice to get XML.</p>
+    <a href="/app-branding-editor/">Design a profile</a> · <a href="/app-document-studio/projects.html?template=quotation-ready">Create an order</a> · <a href="#collection">Browse 25 packs</a> · <a href="/docs/get-started/de.html">Deutsch</a>
+  </section>
   <section aria-labelledby="install">
     <h2 id="install">Start with an order</h2>
     <p>Enter two pumps at EUR 123.45 each. At 19% VAT the total is EUR 293.81.
@@ -185,6 +195,10 @@
     <label>Search tools, examples and libraries <input type="search" id="search" placeholder="Word, invoice, label…"></label> <output id="count"></output>
     <p>Try the browser demos with sample data. <a href="/docs/get-started/apps.html">Installation and compatibility</a></p>
     <ul class="grid gallery">
+<li><div class="card"><h3><a href="https://github.com/abap-documents/abap-branding">abap-branding</a></h3><p>Share colors, type and letterheads across documents.</p></div></li>
+<li><div class="card"><h3><a href="https://github.com/abap-documents/abap-templates">abap-templates</a></h3><p>Select approved text by language, company and date.</p></div></li>
+<li><div class="card"><h3><a href="https://github.com/abap-documents/abap-document-checks">abap-document-checks</a></h3><p>Reconcile totals, line counts and file sizes.</p></div></li>
+<li><div class="card"><h3><a href="/app-branding-editor/">app-branding-editor</a></h3><p>Design a profile, preview a table and export JSON or ABAP.</p></div></li>
       <li><div class="card"><h3><a href="/app-document-studio/">Document Studio</a></h3><p>Open tools, star templates and compare German and English text.</p></div></li>
       <li><div class="card"><h3><a href="/app-pdf-form-editor/">PDF form editor</a></h3><p>Design PDF forms in the browser.</p></div></li>
       <li><div class="card"><h3><a href="/app-docx-template-editor/">Word templates</a></h3><p>Inspect fields, generate ABAP types and fill a delivery note.</p></div></li>
@@ -199,6 +213,10 @@
   <section aria-labelledby="gallery">
     <h2 id="gallery">From ABAP to document</h2>
     <ul class="grid gallery">
+<li><div class="card"><h3><a href="https://github.com/abap-documents/abap-branding">abap-branding</a></h3><p>Share colors, type and letterheads across documents.</p></div></li>
+<li><div class="card"><h3><a href="https://github.com/abap-documents/abap-templates">abap-templates</a></h3><p>Select approved text by language, company and date.</p></div></li>
+<li><div class="card"><h3><a href="https://github.com/abap-documents/abap-document-checks">abap-document-checks</a></h3><p>Reconcile totals, line counts and file sizes.</p></div></li>
+<li><div class="card"><h3><a href="/app-branding-editor/">app-branding-editor</a></h3><p>Design a profile, preview a table and export JSON or ABAP.</p></div></li>
       <li><div class="card">
         <img class="preview" src="examples/zugferd.png" alt="Invoice with embedded XML preview">
         <h3><a href="https://github.com/abap-documents/samples/blob/6882626638b9c37581a92340ab48d7d4c6a38f11/src/zabapdoc_cl_adoc_smp_zugferd.clas.abap">Invoice with embedded XML</a></h3>
@@ -305,12 +323,17 @@
     </tbody></table>
     <p><a href="/docs/get-started/de.html" lang="de">Anleitung auf Deutsch</a> · <a href="/docs/get-started/business.html#troubleshooting">Troubleshooting</a> · <a href="https://github.com/abap-documents/.github/blob/main/ROADMAP.md">Roadmap</a></p>
   </section>
+  <section aria-labelledby="collection"><h2 id="collection">German business templates</h2>
+  <p>Download an editable Word document or inspect its filled sample. Each pack includes data, an ABAP snippet and expected values. All examples use fictional data.</p>
+  <label>Department <select id="group"><option value="">All departments</option></select></label>
+  <label>Design <select id="design"><option value="">All designs</option></select></label>
+  <output id="found" aria-live="polite"></output><div id="packs"></div>
+  </section>
   <section aria-labelledby="bench">
-    <h2 id="bench">Sample rendering times before the upgrade</h2>
-    <p>One synthetic order per size, six files per order. Node 22 ran the transpiled ABAP on a GitHub runner. The first call includes initialization costs. These observations cannot predict SAP performance.</p>
-    <table><thead><tr><th>Lines</th><th>Render time</th><th>Combined bytes</th></tr></thead><tbody><tr><td>1</td><td>207.5 ms</td><td>12,082</td></tr><tr><td>10</td><td>110.5 ms</td><td>26,618</td></tr><tr><td>30</td><td>108.7 ms</td><td>58,925</td></tr></tbody></table>
-    <p><a href="https://github.com/abap-documents/integration-tests/actions/runs/51081423767">Test run</a> · <a href="https://github.com/abap-documents/integration-tests/blob/v0.1.0/releases.json">Tested versions</a></p>
-    <details><summary>Latest releases by repository</summary><ul id="versions"></ul></details>
+    <h2 id="bench">Benchmark history</h2>
+    <p>Single render per size on separate Node 22 runners. Startup and machine differences affect these observations. Use the <a href="https://github.com/abap-documents/integration-tests">integration suite</a> for warmed measurements, percentiles and memory samples. These values do not predict SAP performance.</p>
+    <table><thead><tr><th>Lines</th><th><a href="https://github.com/abap-documents/integration-tests/actions/runs/51081769046">Earlier run</a></th><th><a href="https://github.com/abap-documents/integration-tests/actions/runs/51096815340">Next run</a></th></tr></thead><tbody><tr><td>1</td><td>177.4 ms</td><td>241.3 ms</td></tr><tr><td>10</td><td>88.8 ms</td><td>131.4 ms</td></tr><tr><td>30</td><td>84.3 ms</td><td>132.9 ms</td></tr></tbody></table>
+    <details><summary>Platform releases by repository</summary><ul id="versions"></ul></details>
   </section>
   <section aria-labelledby="common">
     <h2 id="common">What they have in common</h2>
