@@ -7,7 +7,7 @@ const versions={
   "abap-label": "v0.6.0",
   "abap-output": "v0.2.0",
   "abap-pdf": "v0.10.0",
-  "abap-sap-integration": "v0.2.0",
+  "abap-sap-integration": "v0.2.1",
   "abap-textblocks": "v0.3.0"
 };
 const byId=id=>document.getElementById(id);
