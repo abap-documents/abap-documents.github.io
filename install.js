@@ -1,14 +1,14 @@
 const versions={
-  "abap-business-documents": "v0.1.0",
-  "abap-chart": "v0.5.0",
-  "abap-docx": "v0.5.0",
-  "abap-einvoice": "v0.5.0",
-  "abap-html": "v0.2.0",
-  "abap-label": "v0.5.0",
-  "abap-output": "v0.1.0",
-  "abap-pdf": "v0.9.0",
-  "abap-sap-integration": "v0.1.0",
-  "abap-textblocks": "v0.2.0"
+  "abap-business-documents": "v0.2.0",
+  "abap-chart": "v0.6.0",
+  "abap-docx": "v0.6.0",
+  "abap-einvoice": "v0.6.0",
+  "abap-html": "v0.3.0",
+  "abap-label": "v0.6.0",
+  "abap-output": "v0.2.0",
+  "abap-pdf": "v0.10.0",
+  "abap-sap-integration": "v0.2.0",
+  "abap-textblocks": "v0.3.0"
 };
 const byId=id=>document.getElementById(id);
 const task=byId('task'),target=byId('target');

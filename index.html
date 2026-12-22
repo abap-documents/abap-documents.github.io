@@ -294,18 +294,29 @@
     </ul>
   </section>
 
+  <section aria-labelledby="profiles">
+    <h2 id="profiles">Choose a document workflow</h2>
+    <table><thead><tr><th>Task</th><th>Start here</th><th>Check before sending</th></tr></thead>
+    <tbody>
+      <tr><td>Order and invoice</td><td><a href="/app-document-studio/projects.html">Studio project</a></td><td>Compare lines, tax and total with XML.</td></tr>
+      <tr><td>Correspondence</td><td><a href="https://github.com/abap-documents/templates/releases/download/v0.3.0/ABAP-Vorlagen-v0.3.0.zip">30 Word letters and PDF previews (ZIP)</a></td><td>Review the merged fields and language.</td></tr>
+      <tr><td>Warehouse</td><td><a href="/docs/get-started/business.html">Packing slip and label</a></td><td>Check quantities and scan a physical label.</td></tr>
+      <tr><td>Approvals</td><td><a href="https://github.com/abap-documents/app-document-studio/tree/main/team">Private team service</a></td><td>Configure sign-in and reviewer roles.</td></tr>
+    </tbody></table>
+    <p><a href="/docs/get-started/de.html" lang="de">Anleitung auf Deutsch</a> · <a href="/docs/get-started/business.html#troubleshooting">Troubleshooting</a> · <a href="https://github.com/abap-documents/.github/blob/main/ROADMAP.md">Roadmap</a></p>
+  </section>
   <section aria-labelledby="bench">
-    <h2 id="bench">Sample rendering times</h2>
+    <h2 id="bench">Sample rendering times before the upgrade</h2>
     <p>One synthetic order per size, six files per order. Node 22 ran the transpiled ABAP on a GitHub runner. The first call includes initialization costs. These observations cannot predict SAP performance.</p>
     <table><thead><tr><th>Lines</th><th>Render time</th><th>Combined bytes</th></tr></thead><tbody><tr><td>1</td><td>207.5 ms</td><td>12,082</td></tr><tr><td>10</td><td>110.5 ms</td><td>26,618</td></tr><tr><td>30</td><td>108.7 ms</td><td>58,925</td></tr></tbody></table>
-    <p><a href="https://github.com/abap-documents/integration-tests/actions/runs/51081423767">Test run</a> · <a href="https://github.com/abap-documents/integration-tests/blob/main/releases.json">Tested versions</a></p>
+    <p><a href="https://github.com/abap-documents/integration-tests/actions/runs/51081423767">Test run</a> · <a href="https://github.com/abap-documents/integration-tests/blob/v0.1.0/releases.json">Tested versions</a></p>
     <details><summary>Latest releases by repository</summary><ul id="versions"></ul></details>
   </section>
   <section aria-labelledby="common">
     <h2 id="common">What they have in common</h2>
     <ul class="common">
       <li><strong>Plain ABAP</strong>
-        <span>One pull with abapGit, no dependency to install first.</span></li>
+        <span>Install individual format libraries with abapGit. Use the selector for multi-library workflows.</span></li>
       <li><strong>Every release</strong>
         <span>ABAP Cloud and Standard ABAP from 7.50 on; a branch <code>702</code> for older systems.</span></li>
       <li><strong>MIT licence</strong>
