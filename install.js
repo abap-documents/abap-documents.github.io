@@ -13,14 +13,14 @@ const releases={
   "abap-templates": "v0.1.0",
   "abap-textblocks": "v0.3.0",
   "app-branding-editor": "v0.1.0",
-  "app-chart-editor": "v0.3.1",
-  "app-document-studio": "v0.4.0",
-  "app-docx-template-editor": "v0.3.1",
-  "app-einvoice-viewer": "v0.3.1",
-  "app-html-editor": "v0.3.1",
-  "app-label-editor": "v0.3.1",
+  "app-chart-editor": "v0.4.0",
+  "app-document-studio": "v0.4.1",
+  "app-docx-template-editor": "v0.4.0",
+  "app-einvoice-viewer": "v0.4.0",
+  "app-html-editor": "v0.4.0",
+  "app-label-editor": "v0.4.0",
   "app-pdf-form-editor": "v0.2.0",
-  "app-textblock-editor": "v0.3.1",
+  "app-textblock-editor": "v0.4.0",
   "integration-tests": "v0.3.0",
   "playground": "v0.2.0",
   "samples": "v0.2.0",
@@ -281,7 +281,7 @@ for(const k of ['group','design']){
  byId(k).onchange=showPacks;
 }
 showPacks();
-// Use the latest published release manifest when available. Keep the installer pinned.
+// Read the release manifest for the catalog. Keep the installer pinned.
 fetch("https://api.github.com/repos/abap-documents/integration-tests/releases/latest")
  .then(r=>r.ok?r.json():null).then(async release=>{
    if(!/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(release?.tag_name))return;
