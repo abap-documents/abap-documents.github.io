@@ -1,6 +1,6 @@
 const releases={
   "abap-branding": "v0.1.0",
-  "abap-business-documents": "v0.4.0",
+  "abap-business-documents": "v0.5.0",
   "abap-chart": "v0.6.0",
   "abap-document-checks": "v0.1.0",
   "abap-docx": "v0.6.0",
@@ -13,15 +13,15 @@ const releases={
   "abap-templates": "v0.1.0",
   "abap-textblocks": "v0.3.0",
   "app-branding-editor": "v0.1.0",
-  "app-chart-editor": "v0.4.0",
-  "app-document-studio": "v0.5.0",
-  "app-docx-template-editor": "v0.4.0",
-  "app-einvoice-viewer": "v0.4.0",
-  "app-html-editor": "v0.4.0",
-  "app-label-editor": "v0.4.0",
+  "app-chart-editor": "v0.5.0",
+  "app-document-studio": "v0.6.1",
+  "app-docx-template-editor": "v0.5.0",
+  "app-einvoice-viewer": "v0.5.0",
+  "app-html-editor": "v0.5.0",
+  "app-label-editor": "v0.5.0",
   "app-pdf-form-editor": "v0.2.0",
-  "app-textblock-editor": "v0.4.0",
-  "integration-tests": "v0.3.0",
+  "app-textblock-editor": "v0.5.0",
+  "integration-tests": "v0.5.0",
   "playground": "v0.2.0",
   "samples": "v0.2.0",
   "templates": "v0.5.0"
@@ -308,7 +308,7 @@ fetch("https://api.github.com/repos/abap-documents/integration-tests/releases/la
    a.textContent='integration-tests '+release.tag_name;
    a.href='https://github.com/abap-documents/integration-tests/releases/latest';
    const r=await fetch('https://raw.githubusercontent.com/abap-documents/integration-tests/'+release.tag_name+'/releases.json');
-   if(!r.ok||release.tag_name===releases['integration-tests'])return;
+   if(!r.ok||["v0.4.0",releases["integration-tests"]].includes(release.tag_name))return;
    const manifest=await r.json();
    if(!Object.keys(versions).every(k=>/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(manifest[k]?.tag)))return;
    for(const [repo,entry] of Object.entries(manifest)){
