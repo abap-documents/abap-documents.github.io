@@ -4,11 +4,12 @@ const releases={
   "abap-chart": "v0.6.0",
   "abap-document-archive": "v0.1.0",
   "abap-document-checks": "v0.1.0",
+  "abap-document-flow": "v0.1.0",
   "abap-docx": "v0.6.0",
   "abap-einvoice": "v0.6.0",
   "abap-html": "v0.3.0",
   "abap-label": "v0.6.0",
-  "abap-layout": "v0.1.0",
+  "abap-layout": "v0.2.0",
   "abap-output": "v0.4.0",
   "abap-pdf": "v0.10.0",
   "abap-sap-integration": "v0.2.1",
@@ -16,24 +17,26 @@ const releases={
   "abap-textblocks": "v0.3.0",
   "app-branding-editor": "v0.1.0",
   "app-chart-editor": "v0.5.0",
-  "app-document-compare": "v0.1.0",
-  "app-document-studio": "v0.7.0",
+  "app-document-archive": "v0.1.0",
+  "app-document-compare": "v0.2.0",
+  "app-document-studio": "v0.8.0",
   "app-docx-template-editor": "v0.5.0",
   "app-einvoice-viewer": "v0.5.0",
   "app-html-editor": "v0.5.0",
   "app-label-editor": "v0.5.0",
-  "app-pdf-form-editor": "v0.2.0",
+  "app-output-manager": "v0.1.0",
+  "app-pdf-form-editor": "v0.3.0",
   "app-textblock-editor": "v0.5.0",
-  "integration-tests": "v0.6.0",
+  "integration-tests": "v0.7.0",
   "playground": "v0.2.0",
   "samples": "v0.2.0",
-  "templates": "v0.6.0"
+  "templates": "v0.7.0"
 };
 const versions=Object.fromEntries(Object.entries(releases).filter(([id])=>id.startsWith("abap-")));
 const byId=id=>document.getElementById(id);
 const task=byId('task'),target=byId('target');
 const order=['abap-einvoice','abap-pdf','abap-docx','abap-html','abap-label','abap-chart','abap-branding','abap-templates','abap-document-checks','abap-business-documents'];
-const sets={order,mapping:['abap-einvoice','abap-sap-integration'],output:['abap-output'],full:[...order,'abap-sap-integration','abap-output','abap-layout','abap-document-archive'],excel:['abap2xlsx']};
+const sets={order,mapping:['abap-einvoice','abap-sap-integration'],output:['abap-output'],full:[...order,'abap-sap-integration','abap-output','abap-layout','abap-document-archive','abap-document-flow'],excel:['abap2xlsx']};
 for(const name of Object.keys(versions))task.add(new Option(name,name));
 function update(){
  const list=sets[task.value]||(task.value==="abap-business-documents"?order:task.value==="abap-sap-integration"?sets.mapping:[task.value]);
@@ -490,7 +493,7 @@ fetch("https://api.github.com/repos/abap-documents/integration-tests/releases/la
    a.textContent='integration-tests '+release.tag_name;
    a.href='https://github.com/abap-documents/integration-tests/releases/latest';
    const r=await fetch('https://raw.githubusercontent.com/abap-documents/integration-tests/'+release.tag_name+'/releases.json');
-   if(!r.ok||["v0.4.0","v0.5.0",releases["integration-tests"]].includes(release.tag_name))return;
+   if(!r.ok||["v0.4.0","v0.5.0","v0.6.0",releases["integration-tests"]].includes(release.tag_name))return;
    const manifest=await r.json();
    if(!Object.keys(versions).every(k=>/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(manifest[k]?.tag)))return;
    for(const [repo,entry] of Object.entries(manifest)){
