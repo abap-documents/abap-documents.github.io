@@ -167,11 +167,11 @@
     <style>#route{display:flex;flex-wrap:wrap;gap:.45rem}#route button{border:1px solid #207567;border-radius:20px;padding:8px 14px;background:white;color:#13453f;cursor:pointer}#route button[aria-pressed=true]{background:#15594e;color:white}</style>
     <div id="route" role="group" aria-label="Process steps"></div>
     <p id="stage" aria-live="polite"></p>
-    <a id="launch" href="/app-document-studio/projects.html">Open example in Studio</a> · <a href="/docs/get-started/de.html">Deutsche Anleitung</a> · <a lang="de" href="/docs/deutsch/inhalt.html">Alle Kapitel auf Deutsch</a>
+    <a id="launch" href="/app-document-studio/projects.html">Open example in Studio</a> · <a href="/docs/get-started/business.html">Step-by-step guide</a> · <a href="/app-document-compare/">Compare documents</a>
     <p>Start with a quotation and use Save and continue in Studio to keep the chain. Each link above opens a fresh example. For a payment demand select the demand type after opening the reminder.</p>
     <p>Apply volume discounts, create a remaining delivery and check the open balance. Preview a file in a linked editor and choose “Return with rendered file” to include it in the next project ZIP.</p>
-    <p><a href="https://github.com/abap-documents/app-document-studio/releases/download/v0.6.1/Studio-Offline-v0.6.1.zip">Offline Studio + 6 editors (126 MiB ZIP)</a> · <a href="https://github.com/abap-documents/app-document-studio/releases/download/v0.4.1/Studio-Demo.webm">Watch the demo (WebM)</a> · <a href="https://github.com/abap-documents/templates/releases/download/v0.5.0/Vorlagenpakete-v0.5.0.zip">Download all templates (ZIP)</a> · <a href="https://github.com/abap-documents/templates/releases/download/v0.5.0/ABAP-Documents-Prozesse-2027.1.zip">10 worked examples (ZIP)</a></p>
-    <a href="/app-branding-editor/">Design a profile</a> · <a href="/app-document-studio/projects.html?template=quotation-ready">Create an order</a> · <a href="#collection">Browse 25 packs</a> · <a href="/docs/get-started/de.html">Deutsch</a>
+    <p><a href="https://github.com/abap-documents/app-document-studio/releases/download/v0.7.0/Studio-Offline-v0.7.0.zip">Offline Studio + 6 editors (131 MiB ZIP)</a> · <a href="https://github.com/abap-documents/app-document-studio/releases/download/v0.4.1/Studio-Demo.webm">Watch the demo (WebM)</a> · <a href="https://github.com/abap-documents/templates/releases/download/v0.6.0/Business-Templates-v0.6.0.zip">Download English templates (ZIP)</a> · <a href="https://github.com/abap-documents/templates/releases/download/v0.5.0/ABAP-Documents-Prozesse-2027.1.zip">10 worked examples (German ZIP)</a></p>
+    <a href="/app-branding-editor/">Design a profile</a> · <a href="/app-document-studio/projects.html?template=quotation-ready">Create an order</a> · <a href="#collection">Browse 25 packs</a>
   </section>
   <section aria-labelledby="install">
     <h2 id="install">Start with an order</h2>
@@ -193,7 +193,7 @@
     <label>Target <select id="target"><option value="">Standard 7.50+ or Cloud</option><option value="-702">Standard 7.02–7.40</option></select></label>
     <ol id="packages"></ol>
     <p id="advice"></p>
-    <p><a href="/docs/get-started/business.html">Data flow</a> · <a href="/docs/get-started/de.html">Schnellstart auf Deutsch</a> ·
+    <p><a href="/docs/get-started/business.html">Data flow</a> · <a href="/docs/get-started/de.html">Quick start in German</a> ·
     <a href="/docs/get-started/releases.html">Versions</a> · <a href="https://github.com/abap-documents/integration-tests">Integration checks</a></p>
   </section>
   <section aria-labelledby="tools">
@@ -327,10 +327,11 @@
       <tr><td>Warehouse</td><td><a href="/docs/get-started/business.html">Packing slip and label</a></td><td>Check quantities and scan a physical label.</td></tr>
       <tr><td>Approvals</td><td><a href="https://github.com/abap-documents/app-document-studio/tree/main/team">Private team service</a></td><td>Configure sign-in and reviewer roles.</td></tr>
     </tbody></table>
-    <p><a href="/docs/get-started/de.html" lang="de">Anleitung auf Deutsch</a> · <a href="/docs/get-started/business.html#troubleshooting">Troubleshooting</a> · <a href="https://github.com/abap-documents/.github/blob/main/ROADMAP.md">Roadmap</a></p>
+    <p><a href="/docs/deutsch/inhalt.html">Documentation in German</a> · <a href="/docs/get-started/business.html#troubleshooting">Troubleshooting</a> · <a href="https://github.com/abap-documents/.github/blob/main/ROADMAP.md">Roadmap</a></p>
   </section>
-  <section aria-labelledby="collection"><h2 id="collection">German business templates</h2>
-  <p>Download an editable Word document or inspect its filled sample. Each pack includes data, an ABAP snippet and expected values. All examples use fictional data.</p>
+  <section aria-labelledby="collection"><h2 id="collection">Business templates</h2>
+  <p>Download an editable Word document or inspect its filled sample. All examples use fictional data.</p>
+  <label>Template language <select id="packLanguage"><option value="en">English</option><option value="de">German</option></select></label>
   <label>Department <select id="group"><option value="">All departments</option></select></label>
   <label>Design <select id="design"><option value="">All designs</option></select></label>
   <output id="found" aria-live="polite"></output><div id="packs"></div>
@@ -370,6 +371,6 @@
   <a href="https://github.com/abap-documents/.github/blob/main/ROADMAP.md">Roadmap</a> ·
   <a href="https://github.com/abap-documents/.github/blob/main/SECURITY.md">Report a security issue</a></p>
 </main>
-<script defer src="install.js"></script>
+<script defer src="install.js?v=2027.3"></script>
 </body>
 </html>
