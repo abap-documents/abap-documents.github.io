@@ -1,6 +1,6 @@
 const releases={
   "abap-branding": "v0.1.0",
-  "abap-business-documents": "v0.3.0",
+  "abap-business-documents": "v0.4.0",
   "abap-chart": "v0.6.0",
   "abap-document-checks": "v0.1.0",
   "abap-docx": "v0.6.0",
@@ -14,7 +14,7 @@ const releases={
   "abap-textblocks": "v0.3.0",
   "app-branding-editor": "v0.1.0",
   "app-chart-editor": "v0.4.0",
-  "app-document-studio": "v0.4.1",
+  "app-document-studio": "v0.5.0",
   "app-docx-template-editor": "v0.4.0",
   "app-einvoice-viewer": "v0.4.0",
   "app-html-editor": "v0.4.0",
@@ -24,7 +24,7 @@ const releases={
   "integration-tests": "v0.3.0",
   "playground": "v0.2.0",
   "samples": "v0.2.0",
-  "templates": "v0.4.0"
+  "templates": "v0.5.0"
 };
 const versions=Object.fromEntries(Object.entries(releases).filter(([id])=>id.startsWith("abap-")));
 const byId=id=>document.getElementById(id);
@@ -62,7 +62,26 @@ function clearFiles(){
  byId("downloads").replaceChildren();
  byId("trial-status").textContent="Fixed sample details · 19% VAT";
 }
-byId("trial").oninput=clearFiles;
+const processSteps=[
+ ['Quotation','QUOTE','Check validity and apply a unit discount.'],
+ ['Confirmation','ORDER','Choose an order confirmation and enter a new order number.'],
+ ['Delivery','DELIVERY','Try a 1/2 shipment and check the price-free delivery note.'],
+ ['Invoice','INVOICE','Check invoice XML, Word and the printable forms.'],
+ ['Reminder','REMINDER','Review the open balance and payment date.'],
+ ['Demand','DUNNING','Confirm the demand level and compare extracted files.']
+];
+function route(index){
+ const [title,kind,tip]=processSteps[index];
+ byId('stage').textContent=(index+1)+' / 6 · '+title+' — '+tip;
+ byId('launch').href='/app-document-studio/projects.html?template='+['quotation-ready','order-confirmed','packing-slip','invoice-cover','payment-reminder','payment-reminder'][index]+'&kind='+kind;
+ for(const [i,b] of [...byId('route').children].entries())b.setAttribute('aria-pressed',String(i===index));
+}
+processSteps.forEach(([title],i)=>{
+ const b=document.createElement('button');b.textContent=title;b.onclick=()=>route(i);
+ byId('route').append(b);
+});
+route(0);
+byId('trial').oninput=clearFiles;
 byId("trial").onsubmit=async event=>{
  event.preventDefault();clearFiles();
  const n=generation,qty=byId("qty").valueAsNumber,price=byId("price").valueAsNumber;
@@ -281,7 +300,7 @@ for(const k of ['group','design']){
  byId(k).onchange=showPacks;
 }
 showPacks();
-// Read the release manifest for the catalog. Keep the installer pinned.
+// Advance installation and catalog pins together when the platform release catches up.
 fetch("https://api.github.com/repos/abap-documents/integration-tests/releases/latest")
  .then(r=>r.ok?r.json():null).then(async release=>{
    if(!/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(release?.tag_name))return;
@@ -291,10 +310,13 @@ fetch("https://api.github.com/repos/abap-documents/integration-tests/releases/la
    const r=await fetch('https://raw.githubusercontent.com/abap-documents/integration-tests/'+release.tag_name+'/releases.json');
    if(!r.ok||release.tag_name===releases['integration-tests'])return;
    const manifest=await r.json();
+   if(!Object.keys(versions).every(k=>/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(manifest[k]?.tag)))return;
    for(const [repo,entry] of Object.entries(manifest)){
     if(!Object.hasOwn(releases,repo)||!/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(entry.tag))continue;
     const link=document.querySelector('#versions a[href*="/'+repo+'/"]');
+    if(Object.hasOwn(versions,repo))versions[repo]=entry.tag;
     link.textContent=repo+' '+entry.tag;
     link.href='https://github.com/abap-documents/'+repo+'/releases/tag/'+entry.tag;
    }
+   update();
  }).catch(()=>{});
