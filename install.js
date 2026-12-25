@@ -85,183 +85,6 @@ const catalog=[
   {
     "group": "sales",
     "id": "sales-01",
-    "title": "Angebot",
-    "design": "Classic",
-    "dir": "packs/sales/sales-01"
-  },
-  {
-    "group": "sales",
-    "id": "sales-02",
-    "title": "Auftragsbestätigung",
-    "design": "Modern",
-    "dir": "packs/sales/sales-02"
-  },
-  {
-    "group": "sales",
-    "id": "sales-03",
-    "title": "Rechnung",
-    "design": "Industrial",
-    "dir": "packs/sales/sales-03"
-  },
-  {
-    "group": "sales",
-    "id": "sales-04",
-    "title": "Gutschrift",
-    "design": "Minimal",
-    "dir": "packs/sales/sales-04"
-  },
-  {
-    "group": "purchasing",
-    "id": "purchasing-05",
-    "title": "Anfrage",
-    "design": "Corporate",
-    "dir": "packs/purchasing/purchasing-05"
-  },
-  {
-    "group": "purchasing",
-    "id": "purchasing-06",
-    "title": "Bestellung",
-    "design": "Classic",
-    "dir": "packs/purchasing/purchasing-06"
-  },
-  {
-    "group": "purchasing",
-    "id": "purchasing-07",
-    "title": "Bestelländerung",
-    "design": "Modern",
-    "dir": "packs/purchasing/purchasing-07"
-  },
-  {
-    "group": "logistics",
-    "id": "logistics-08",
-    "title": "Lieferschein",
-    "design": "Industrial",
-    "dir": "packs/logistics/logistics-08"
-  },
-  {
-    "group": "logistics",
-    "id": "logistics-09",
-    "title": "Packliste",
-    "design": "Minimal",
-    "dir": "packs/logistics/logistics-09"
-  },
-  {
-    "group": "logistics",
-    "id": "logistics-10",
-    "title": "Versandetikett",
-    "design": "Corporate",
-    "dir": "packs/logistics/logistics-10"
-  },
-  {
-    "group": "finance",
-    "id": "finance-11",
-    "title": "Mahnung",
-    "design": "Classic",
-    "dir": "packs/finance/finance-11"
-  },
-  {
-    "group": "finance",
-    "id": "finance-12",
-    "title": "Zahlungsavis",
-    "design": "Modern",
-    "dir": "packs/finance/finance-12"
-  },
-  {
-    "group": "finance",
-    "id": "finance-13",
-    "title": "Kontoauszug",
-    "design": "Industrial",
-    "dir": "packs/finance/finance-13"
-  },
-  {
-    "group": "service",
-    "id": "service-14",
-    "title": "Servicebericht",
-    "design": "Minimal",
-    "dir": "packs/service/service-14"
-  },
-  {
-    "group": "service",
-    "id": "service-15",
-    "title": "Wartungsprotokoll",
-    "design": "Corporate",
-    "dir": "packs/service/service-15"
-  },
-  {
-    "group": "service",
-    "id": "service-16",
-    "title": "Reparaturauftrag",
-    "design": "Classic",
-    "dir": "packs/service/service-16"
-  },
-  {
-    "group": "production",
-    "id": "production-17",
-    "title": "Fertigungsauftrag",
-    "design": "Modern",
-    "dir": "packs/production/production-17"
-  },
-  {
-    "group": "production",
-    "id": "production-18",
-    "title": "Laufkarte",
-    "design": "Industrial",
-    "dir": "packs/production/production-18"
-  },
-  {
-    "group": "production",
-    "id": "production-19",
-    "title": "Materialentnahmeschein",
-    "design": "Minimal",
-    "dir": "packs/production/production-19"
-  },
-  {
-    "group": "quality",
-    "id": "quality-20",
-    "title": "Prüfprotokoll",
-    "design": "Corporate",
-    "dir": "packs/quality/quality-20"
-  },
-  {
-    "group": "quality",
-    "id": "quality-21",
-    "title": "Abweichungsbericht",
-    "design": "Classic",
-    "dir": "packs/quality/quality-21"
-  },
-  {
-    "group": "quality",
-    "id": "quality-22",
-    "title": "Zertifikat",
-    "design": "Modern",
-    "dir": "packs/quality/quality-22"
-  },
-  {
-    "group": "hr",
-    "id": "hr-23",
-    "title": "Bescheinigung",
-    "design": "Industrial",
-    "dir": "packs/hr/hr-23"
-  },
-  {
-    "group": "hr",
-    "id": "hr-24",
-    "title": "Einladung",
-    "design": "Minimal",
-    "dir": "packs/hr/hr-24"
-  },
-  {
-    "group": "hr",
-    "id": "hr-25",
-    "title": "Informationsschreiben",
-    "design": "Corporate",
-    "dir": "packs/hr/hr-25"
-  }
-];
-const english=[
-  {
-    "group": "sales",
-    "id": "sales-01",
     "title": "Quotation",
     "design": "Classic",
     "dir": "en/packs/sales/sales-01"
@@ -435,15 +258,13 @@ const english=[
     "dir": "en/packs/hr/hr-25"
   }
 ];
-byId('packLanguage').onchange=showPacks;
 function showPacks(){
- const en=byId('packLanguage').value==='en';
- const list=(en?english:catalog).filter(t=>['group','design'].every(k=>!byId(k).value||t[k]===byId(k).value));
+ const list=catalog.filter(t=>['group','design'].every(k=>!byId(k).value||t[k]===byId(k).value));
  byId('found').textContent=list.length+' templates';
  byId('packs').replaceChildren(...list.map(t=>{
   const card=document.createElement('article'),img=new Image(),title=document.createElement('h3');
-  img.loading='lazy';img.src='previews/'+(en?'en-':'')+t.id+'.png';img.alt=t.title+' · '+t.design;
-  title.textContent=t.title;title.lang=en?'en':'de';card.append(img,t.group.toUpperCase()+' · '+t.design,title);
+  img.loading='lazy';img.src='previews/en-'+t.id+'.png';img.alt=t.title+' · '+t.design;
+  title.textContent=t.title;card.append(img,t.group.toUpperCase()+' · '+t.design,title);
   for(const [text,file] of [['Word','template.docx'],['PDF','output.pdf'],['Source','']]){
    const a=document.createElement('a');a.textContent=text;
    a.href='https://github.com/abap-documents/templates/'+(file?'raw/':'tree/')+(releases.templates||'main')+'/'+t.dir+'/'+file;
