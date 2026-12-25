@@ -1,47 +1,17 @@
-const releases={
-  "abap-branding": "v0.1.0",
-  "abap-business-documents": "v0.6.0",
-  "abap-chart": "v0.6.0",
-  "abap-document-archive": "v0.1.0",
-  "abap-document-checks": "v0.1.0",
-  "abap-document-flow": "v0.1.0",
-  "abap-docx": "v0.6.0",
-  "abap-einvoice": "v0.6.0",
-  "abap-html": "v0.3.0",
-  "abap-label": "v0.6.0",
-  "abap-layout": "v0.2.0",
-  "abap-output": "v0.4.0",
-  "abap-pdf": "v0.10.0",
-  "abap-sap-integration": "v0.2.1",
-  "abap-templates": "v0.1.0",
-  "abap-textblocks": "v0.3.0",
-  "app-branding-editor": "v0.1.0",
-  "app-chart-editor": "v0.5.0",
-  "app-document-archive": "v0.1.0",
-  "app-document-compare": "v0.2.0",
-  "app-document-studio": "v0.8.0",
-  "app-docx-template-editor": "v0.5.0",
-  "app-einvoice-viewer": "v0.5.0",
-  "app-html-editor": "v0.5.0",
-  "app-label-editor": "v0.5.0",
-  "app-output-manager": "v0.1.0",
-  "app-pdf-form-editor": "v0.3.0",
-  "app-textblock-editor": "v0.5.0",
-  "integration-tests": "v0.7.0",
-  "playground": "v0.2.0",
-  "samples": "v0.2.0",
-  "templates": "v0.7.0"
-};
-const versions=Object.fromEntries(Object.entries(releases).filter(([id])=>id.startsWith("abap-")));
+// The released revisions: one list, kept and verified by integration-tests.
+// releases: repository -> tag. versions: the ABAP libraries, which also have a -702 tag.
+const manifestUrl="https://raw.githubusercontent.com/abap-documents/integration-tests/main/releases.json";
+let releases={},versions={},loaded=null;
 const byId=id=>document.getElementById(id);
 const task=byId('task'),target=byId('target');
 const order=['abap-einvoice','abap-pdf','abap-docx','abap-html','abap-label','abap-chart','abap-branding','abap-templates','abap-document-checks','abap-business-documents'];
 const sets={order,mapping:['abap-einvoice','abap-sap-integration'],output:['abap-output'],full:[...order,'abap-sap-integration','abap-output','abap-layout','abap-document-archive','abap-document-flow'],excel:['abap2xlsx']};
-for(const name of Object.keys(versions))task.add(new Option(name,name));
 function update(){
- const list=sets[task.value]||(task.value==="abap-business-documents"?order:task.value==="abap-sap-integration"?sets.mapping:[task.value]);
+ // the sets name every library a task ever needed; the manifest says which of them exist
+ const list=(sets[task.value]||(task.value==="abap-business-documents"?order:task.value==="abap-sap-integration"?sets.mapping:[task.value]))
+   .filter(name=>task.value==='excel'||Object.hasOwn(versions,name));
  target.disabled=task.value==='excel';
- byId('advice').textContent=target.disabled?'Follow the independent installation and compatibility guide for abap2xlsx.':'Use one package per repository in the order shown. Review the pinned dependencies before activation. Tests are automated only. SAP installation remains unverified.';
+ byId('advice').textContent=target.disabled?'Follow the independent installation and compatibility guide for abap2xlsx.':loaded===false?'The versions could not be loaded. Use the Versions link below.':loaded===null?'Loading the versions …':'Use one package per repository in the order shown. Review the pinned dependencies before activation. Tests are automated only. SAP installation remains unverified.';
  byId('packages').replaceChildren(...list.map(name=>{
    const li=document.createElement('li'),a=document.createElement('a');
    const tag=target.disabled?'':versions[name]+target.value;
@@ -56,10 +26,12 @@ byId('search').oninput=()=>{
  cards.forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q));
  byId('count').textContent=cards.filter(c=>!c.hidden).length+' results';
 };
-for(const repo of Object.keys(releases)){
- const li=document.createElement("li"),a=document.createElement("a");
- a.href="https://github.com/abap-documents/"+repo+"/releases/tag/"+releases[repo];
- a.textContent=repo+" "+releases[repo];li.append(a);byId("versions").append(li);
+function showVersions(){
+ byId("versions").replaceChildren(...[...Object.keys(releases),"integration-tests"].map(repo=>{
+  const li=document.createElement("li"),a=document.createElement("a"),tag=releases[repo];
+  a.href="https://github.com/abap-documents/"+repo+"/releases/"+(tag?"tag/"+tag:"latest");
+  a.textContent=tag?repo+" "+tag:repo;li.append(a);return li;
+ }));
 }
 let files=[],generation=0;
 function clearFiles(){
@@ -474,7 +446,7 @@ function showPacks(){
   title.textContent=t.title;title.lang=en?'en':'de';card.append(img,t.group.toUpperCase()+' · '+t.design,title);
   for(const [text,file] of [['Word','template.docx'],['PDF','output.pdf'],['Source','']]){
    const a=document.createElement('a');a.textContent=text;
-   a.href='https://github.com/abap-documents/templates/'+(file?'raw/':'tree/')+releases.templates+'/'+t.dir+'/'+file;
+   a.href='https://github.com/abap-documents/templates/'+(file?'raw/':'tree/')+(releases.templates||'main')+'/'+t.dir+'/'+file;
    card.append(a);
   }
   return card;
@@ -485,23 +457,10 @@ for(const k of ['group','design']){
  byId(k).onchange=showPacks;
 }
 showPacks();
-// Advance installation and catalog pins together when the platform release catches up.
-fetch("https://api.github.com/repos/abap-documents/integration-tests/releases/latest")
- .then(r=>r.ok?r.json():null).then(async release=>{
-   if(!/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(release?.tag_name))return;
-   const a=document.querySelector('#versions a[href*="/integration-tests/"]');
-   a.textContent='integration-tests '+release.tag_name;
-   a.href='https://github.com/abap-documents/integration-tests/releases/latest';
-   const r=await fetch('https://raw.githubusercontent.com/abap-documents/integration-tests/'+release.tag_name+'/releases.json');
-   if(!r.ok||["v0.4.0","v0.5.0","v0.6.0",releases["integration-tests"]].includes(release.tag_name))return;
-   const manifest=await r.json();
-   if(!Object.keys(versions).every(k=>/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(manifest[k]?.tag)))return;
-   for(const [repo,entry] of Object.entries(manifest)){
-    if(!Object.hasOwn(releases,repo)||!/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(entry.tag))continue;
-    const link=document.querySelector('#versions a[href*="/'+repo+'/"]');
-    if(Object.hasOwn(versions,repo))versions[repo]=entry.tag;
-    link.textContent=repo+' '+entry.tag;
-    link.href='https://github.com/abap-documents/'+repo+'/releases/tag/'+entry.tag;
-   }
-   update();
- }).catch(()=>{});
+fetch(manifestUrl).then(r=>r.ok?r.json():Promise.reject()).then(manifest=>{
+  const tagged=Object.entries(manifest).filter(([,entry])=>/^v[0-9]+[.][0-9]+[.][0-9]+$/.test(entry.tag));
+  releases=Object.fromEntries(tagged.map(([repo,entry])=>[repo,entry.tag]));
+  versions=Object.fromEntries(tagged.filter(([repo,entry])=>repo.startsWith("abap-")&&entry.downport).map(([repo,entry])=>[repo,entry.tag]));
+  for(const name of Object.keys(versions))task.add(new Option(name,name));
+  loaded=true;
+ }).catch(()=>{loaded=false}).finally(()=>{update();showVersions();showPacks()});
