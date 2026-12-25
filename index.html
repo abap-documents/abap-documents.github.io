@@ -197,7 +197,7 @@
     <label>Target <select id="target"><option value="">Standard 7.50+ or Cloud</option><option value="-702">Standard 7.02–7.40</option></select></label>
     <ol id="packages"></ol>
     <p id="advice"></p>
-    <p><a href="/docs/get-started/business.html">Data flow</a> · <a href="/docs/get-started/de.html">Quick start in German</a> ·
+    <p><a href="/docs/get-started/business.html">Data flow</a> ·
     <a href="/docs/get-started/releases.html">Versions</a> · <a href="https://github.com/abap-documents/integration-tests">Integration checks</a></p>
   </section>
   <section aria-labelledby="tools">
@@ -209,7 +209,7 @@
 <li><div class="card"><h3><a href="https://github.com/abap-documents/abap-templates">abap-templates</a></h3><p>Select approved text by language, company and date.</p></div></li>
 <li><div class="card"><h3><a href="https://github.com/abap-documents/abap-document-checks">abap-document-checks</a></h3><p>Reconcile totals, line counts and file sizes.</p></div></li>
 <li><div class="card"><h3><a href="/app-branding-editor/">app-branding-editor</a></h3><p>Design a profile, preview a table and export JSON or ABAP.</p></div></li>
-      <li><div class="card"><h3><a href="/app-document-studio/">Document Studio</a></h3><p>Open tools, star templates and compare German and English text.</p></div></li>
+      <li><div class="card"><h3><a href="/app-document-studio/">Document Studio</a></h3><p>Open tools, star templates and compare two language versions of a text.</p></div></li>
       <li><div class="card"><h3><a href="/app-pdf-form-editor/">PDF form editor</a></h3><p>Design PDF forms in the browser.</p></div></li>
       <li><div class="card"><h3><a href="/app-docx-template-editor/">Word templates</a></h3><p>Inspect fields, generate ABAP types and fill a delivery note.</p></div></li>
       <li><div class="card"><h3><a href="/app-einvoice-viewer/">E-invoice viewer</a></h3><p>Extract XML and review validation findings.</p></div></li>
@@ -326,15 +326,14 @@
     <table><thead><tr><th>Task</th><th>Start here</th><th>Check before sending</th></tr></thead>
     <tbody>
       <tr><td>Order and invoice</td><td><a href="/app-document-studio/projects.html">Studio project</a></td><td>Compare lines, tax and total with XML.</td></tr>
-      <tr><td>Correspondence</td><td><a href="https://github.com/abap-documents/templates/releases/download/v0.3.0/ABAP-Vorlagen-v0.3.0.zip">30 Word letters and PDF previews (ZIP)</a></td><td>Review the merged fields and language.</td></tr>
+      <tr><td>Correspondence</td><td><a href="https://github.com/abap-documents/templates/tree/main/letters">30 Word letters and PDF previews</a></td><td>Review the merged fields and language.</td></tr>
       <tr><td>Warehouse</td><td><a href="/docs/get-started/business.html">Packing slip and label</a></td><td>Check quantities and scan a physical label.</td></tr>
       <tr><td>Approvals</td><td><a href="https://github.com/abap-documents/app-document-studio/tree/main/team">Private team service</a></td><td>Configure sign-in and reviewer roles.</td></tr>
     </tbody></table>
-    <p><a href="/docs/deutsch/inhalt.html">Documentation in German</a> · <a href="/docs/get-started/business.html#troubleshooting">Troubleshooting</a> · <a href="https://github.com/abap-documents/.github/blob/main/ROADMAP.md">Roadmap</a></p>
+    <p><a href="/docs/get-started/business.html#troubleshooting">Troubleshooting</a> · <a href="https://github.com/abap-documents/.github/blob/main/ROADMAP.md">Roadmap</a></p>
   </section>
   <section aria-labelledby="collection"><h2 id="collection">Business templates</h2>
   <p>Download an editable Word document or inspect its filled sample. All examples use fictional data.</p>
-  <label>Template language <select id="packLanguage"><option value="en">English</option><option value="de">German</option></select></label>
   <label>Department <select id="group"><option value="">All departments</option></select></label>
   <label>Design <select id="design"><option value="">All designs</option></select></label>
   <output id="found" aria-live="polite"></output><div id="packs"></div>
@@ -374,6 +373,6 @@
   <a href="https://github.com/abap-documents/.github/blob/main/ROADMAP.md">Roadmap</a> ·
   <a href="https://github.com/abap-documents/.github/blob/main/SECURITY.md">Report a security issue</a></p>
 </main>
-<script defer src="install.js?v=2027.5"></script>
+<script defer src="install.js?v=2027.6"></script>
 </body>
 </html>
