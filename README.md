@@ -9,6 +9,8 @@ One static page, no build step:
 | `index.html` | The page with its styles |
 | `install.js` | The installation planner, the template catalog and the trial |
 | `logo.svg` | The logo, also used as the icon of the page |
+| `examples/` | The pictures of the gallery |
+| `previews/` | The first page of every business template |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 The project list on the page is the same as in the
@@ -20,6 +22,7 @@ The versions on the page are not kept here: `install.js` reads
 what it names. The installation sets in `install.js` name every library a task needs; one the manifest
 does not have is left out.
 
-To look at the page locally, open `index.html` in a browser.
+To look at the page locally, open `index.html` in a browser. The links to the browser apps and the
+trial start with `/` and need the published site.
 
 The gallery uses MIT-licensed previews from [abap-documents/samples](https://github.com/abap-documents/samples/tree/6882626638b9c37581a92340ab48d7d4c6a38f11/docs), copyright 2026 abap-documents.

@@ -24,7 +24,8 @@ const cards=[...document.querySelectorAll('section .grid li')];
 byId('search').oninput=()=>{
  const q=byId('search').value.trim().toLowerCase();
  cards.forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q));
- byId('count').textContent=cards.filter(c=>!c.hidden).length+' results';
+ const found=cards.filter(c=>!c.hidden).length;
+ byId('count').textContent=q?found+(found===1?' result':' results'):'';
 };
 function showVersions(){
  byId("versions").replaceChildren(...[...Object.keys(releases),"integration-tests"].map(repo=>{
@@ -260,7 +261,7 @@ const catalog=[
 ];
 function showPacks(){
  const list=catalog.filter(t=>['group','design'].every(k=>!byId(k).value||t[k]===byId(k).value));
- byId('found').textContent=list.length+' templates';
+ byId('found').textContent=list.length+(list.length===1?' template':' templates');
  byId('packs').replaceChildren(...list.map(t=>{
   const card=document.createElement('article'),img=new Image(),title=document.createElement('h3');
   img.loading='lazy';img.src='previews/en-'+t.id+'.png';img.alt=t.title+' · '+t.design;

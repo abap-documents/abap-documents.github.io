@@ -8,6 +8,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
   :root {
+    color-scheme: light dark;
     --bg: #ffffff;
     --surface: #f7f4f4;
     --text: #1f1a1b;
@@ -99,6 +100,8 @@
   .card h3 { margin: 0; font-size: 1.15rem; }
   .card h3 a { text-decoration: none; }
   .card h3 a::after { content: ""; position: absolute; inset: 0; }
+  /* the title link covers the card: every other link has to lie above it */
+  .card p a { position: relative; z-index: 1; }
   .card:hover h3 a, .card h3 a:focus-visible { text-decoration: underline; }
   .card p { margin: 0.5rem 0 1rem; color: var(--muted); font-size: 0.95rem; flex: 1; }
   .badge {
@@ -121,7 +124,7 @@
   .preview {display:block;width:100%;height:14rem;object-fit:contain;object-position:top;background:white;border-radius:.4rem;margin-bottom:1rem}
   .gallery code {overflow-wrap:anywhere;display:block;margin-bottom:1rem}
   .gallery {grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
-  input,select {font:inherit;color:inherit;background:transparent;padding:.55rem .8rem;border:1px solid currentColor;border-radius:.5rem;margin:.25rem .4rem}
+  input,select {font:inherit;color:inherit;background:transparent;padding:.55rem .8rem;border:1px solid currentColor;border-radius:.5rem;margin:.25rem .4rem;max-width:calc(100% - .8rem)}
   #packages {columns: 2 17rem}
   #packages li {margin-bottom:.4rem;break-inside:avoid}
   [hidden] {display:none!important}
@@ -132,6 +135,7 @@
   #trial a{margin-right:1rem}
   table{width:100%;border-collapse:collapse}
   th,td{border-bottom:1px solid var(--line);padding:.5rem;text-align:left}
+  @media (max-width:24rem) {th,td{padding:.5rem .25rem;font-size:.9rem;overflow-wrap:anywhere}}
   #versions{columns:2 18rem}#versions li{break-inside:avoid}
 #packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1.25rem}
 #packs article{border:1px solid var(--line);border-radius:12px;padding:1rem;background:var(--surface)}
@@ -139,6 +143,9 @@
 #packs h3{margin:.5rem 0;overflow-wrap:anywhere}#packs a{margin-right:.5rem}#packs article[hidden]{display:none}
 #news{background:var(--surface);padding:1.25rem;border-left:5px solid var(--accent)}
 #news h2{margin-top:0}#versions{overflow-wrap:anywhere}
+#route{display:flex;flex-wrap:wrap;gap:.45rem}
+#route button{border:1px solid #207567;border-radius:20px;padding:8px 14px;background:white;color:#13453f;cursor:pointer}
+#route button[aria-pressed=true]{background:#15594e;color:white}
 </style>
 </head>
 <body>
@@ -164,7 +171,6 @@
   </header>
 
   <section id="news"><h2>From quote to payment</h2>
-    <style>#route{display:flex;flex-wrap:wrap;gap:.45rem}#route button{border:1px solid #207567;border-radius:20px;padding:8px 14px;background:white;color:#13453f;cursor:pointer}#route button[aria-pressed=true]{background:#15594e;color:white}</style>
     <div id="route" role="group" aria-label="Process steps"></div>
     <p id="stage" aria-live="polite"></p>
     <a id="launch" href="/app-document-studio/projects.html">Open example in Studio</a> · <a href="/docs/get-started/business.html">Step-by-step guide</a> · <a href="/app-document-compare/">Compare documents</a>
@@ -205,10 +211,7 @@
     <label>Search tools, examples and libraries <input type="search" id="search" placeholder="Word, invoice, label…"></label> <output id="count"></output>
     <p>Try the browser demos with sample data. <a href="/docs/get-started/apps.html">Installation and compatibility</a></p>
     <ul class="grid gallery">
-<li><div class="card"><h3><a href="https://github.com/abap-documents/abap-branding">abap-branding</a></h3><p>Share colors, type and letterheads across documents.</p></div></li>
-<li><div class="card"><h3><a href="https://github.com/abap-documents/abap-templates">abap-templates</a></h3><p>Select approved text by language, company and date.</p></div></li>
-<li><div class="card"><h3><a href="https://github.com/abap-documents/abap-document-checks">abap-document-checks</a></h3><p>Reconcile totals, line counts and file sizes.</p></div></li>
-<li><div class="card"><h3><a href="/app-branding-editor/">app-branding-editor</a></h3><p>Design a profile, preview a table and export JSON or ABAP.</p></div></li>
+      <li><div class="card"><h3><a href="/app-branding-editor/">app-branding-editor</a></h3><p>Design a profile, preview a table and export JSON or ABAP.</p></div></li>
       <li><div class="card"><h3><a href="/app-document-studio/">Document Studio</a></h3><p>Open tools, star templates and compare two language versions of a text.</p></div></li>
       <li><div class="card"><h3><a href="/app-pdf-form-editor/">PDF form editor</a></h3><p>Design PDF forms in the browser.</p></div></li>
       <li><div class="card"><h3><a href="/app-docx-template-editor/">Word templates</a></h3><p>Inspect fields, generate ABAP types and fill a delivery note.</p></div></li>
@@ -222,10 +225,6 @@
   <section aria-labelledby="gallery">
     <h2 id="gallery">From ABAP to document</h2>
     <ul class="grid gallery">
-<li><div class="card"><h3><a href="https://github.com/abap-documents/abap-branding">abap-branding</a></h3><p>Share colors, type and letterheads across documents.</p></div></li>
-<li><div class="card"><h3><a href="https://github.com/abap-documents/abap-templates">abap-templates</a></h3><p>Select approved text by language, company and date.</p></div></li>
-<li><div class="card"><h3><a href="https://github.com/abap-documents/abap-document-checks">abap-document-checks</a></h3><p>Reconcile totals, line counts and file sizes.</p></div></li>
-<li><div class="card"><h3><a href="/app-branding-editor/">app-branding-editor</a></h3><p>Design a profile, preview a table and export JSON or ABAP.</p></div></li>
       <li><div class="card">
         <img class="preview" src="examples/zugferd.png" alt="Invoice with embedded XML preview">
         <h3><a href="https://github.com/abap-documents/samples/blob/6882626638b9c37581a92340ab48d7d4c6a38f11/src/zabapdoc_cl_adoc_smp_zugferd.clas.abap">Invoice with embedded XML</a></h3>
@@ -275,7 +274,7 @@
   <section aria-labelledby="projects">
     <h2 id="projects">Libraries and examples</h2>
     <ul class="grid">
-      <li><div class="card"><h3><a href="https://github.com/abap-documents/abap-business-documents">abap-business-documents</a></h3><p>Render six files from one invoice model.</p></div></li>
+      <li><div class="card"><h3><a href="https://github.com/abap-documents/abap-business-documents">abap-business-documents</a></h3><p>Render six files from one invoice model, with brand profiles and cross-format checks.</p><span class="badge ready">Available</span></div></li>
       <li><div class="card"><h3><a href="https://github.com/abap-documents/abap-sap-integration">abap-sap-integration</a></h3><p>Map authorized rows to invoice positions.</p></div></li>
       <li><div class="card"><h3><a href="https://github.com/abap-documents/abap-output">abap-output</a></h3><p>Queue files for delivery through your own adapters.</p></div></li>
       <li><div class="card">
@@ -286,32 +285,33 @@
       <li><div class="card">
         <h3><a href="https://github.com/abap-documents/abap-einvoice">abap-einvoice</a></h3>
         <p>Create, read and validate e-invoices: XRechnung, ZUGFeRD and Factur-X.</p>
-        <span class="badge">First version</span>
+        <span class="badge ready">Available</span>
       </div></li>
       <li><div class="card">
         <h3><a href="https://github.com/abap-documents/abap-docx">abap-docx</a></h3>
         <p>Word documents: fill templates, create, read.</p>
-        <span class="badge">First version</span>
+        <span class="badge ready">Available</span>
       </div></li>
       <li><div class="card">
         <h3><a href="https://github.com/abap-documents/abap-label">abap-label</a></h3>
         <p>Labels for label printers, with templates and a preview as SVG.</p>
-        <span class="badge">First version</span>
+        <span class="badge ready">Available</span>
       </div></li>
       <li><div class="card">
         <h3><a href="https://github.com/abap-documents/abap-chart">abap-chart</a></h3>
         <p>Bar, line, area, pie, donut and scatter charts as SVG, ready for a PDF.</p>
-        <span class="badge">First version</span>
+        <span class="badge ready">Available</span>
       </div></li>
       <li><div class="card">
         <h3><a href="https://github.com/abap-documents/abap-html">abap-html</a></h3>
         <p>HTML email bodies and reports with encoded text and inline styles.</p>
-        <span class="badge">First version</span>
+        <span class="badge ready">Available</span>
       </div></li>
       <li><div class="card">
         <h3><a href="https://github.com/abap-documents/abap-textblocks">abap-textblocks</a></h3>
-        <p>Reusable text, conditional paragraphs and values for HTML, PDF and Word.</p>
-        <a href="/docs/abap-textblocks/">Read the guide</a>
+        <p>Reusable text, conditional paragraphs and approved templates for HTML, PDF and Word.</p>
+        <p><a href="/docs/abap-textblocks/">Read the guide</a></p>
+        <span class="badge ready">Available</span>
       </div></li>
       <li><div class="card">
         <h3><a href="https://github.com/abap-documents/samples">samples</a></h3>
@@ -373,6 +373,6 @@
   <a href="https://github.com/abap-documents/.github/blob/main/ROADMAP.md">Roadmap</a> ·
   <a href="https://github.com/abap-documents/.github/blob/main/SECURITY.md">Report a security issue</a></p>
 </main>
-<script defer src="install.js?v=2027.6"></script>
+<script defer src="install.js?v=2027.7"></script>
 </body>
 </html>
