@@ -47,7 +47,7 @@ const processSteps=[
  ['Delivery','DELIVERY','Try a 1/2 shipment and check the price-free delivery note.'],
  ['Invoice','INVOICE','Check invoice XML, Word and the printable forms.'],
  ['Reminder','REMINDER','Review the open balance and payment date.'],
- ['Demand','DUNNING','Choose Payment demand as the document, confirm the demand level and compare extracted files.']
+ ['Demand','DUNNING','Confirm the demand level and compare extracted files.']
 ];
 function route(index){
  const [title,kind,tip]=processSteps[index];

@@ -25,4 +25,4 @@ does not have is left out.
 To look at the page locally, open `index.html` in a browser. The links to the browser apps and the
 trial start with `/` and need the published site.
 
-The gallery uses MIT-licensed previews from [abap-documents/samples](https://github.com/abap-documents/samples/tree/4c398f34a4df160fc24e7b9b6621e19fead02cf8/docs), copyright 2026 abap-documents.
+The gallery uses MIT-licensed previews from [abap-documents/samples](https://github.com/abap-documents/samples/tree/1daaaed78c843c2e5573146c70199af7444c9287/docs), copyright 2026 abap-documents.
