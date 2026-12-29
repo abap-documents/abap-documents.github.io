@@ -176,11 +176,11 @@
     <a id="launch" href="/app-document-studio/projects.html">Open example in Studio</a> · <a href="/docs/get-started/business.html">Step-by-step guide</a> · <a href="/app-document-compare/">Compare documents</a>
     <p>Start with a quotation and use Save and continue in Studio to keep the chain. Each link above opens a fresh example. For a payment demand select the demand type after opening the reminder.</p>
     <p>Apply volume discounts, create a remaining delivery and check the open balance. Preview a file in a linked editor and choose “Return with rendered file” to include it in the next project ZIP.</p>
-    <p><a href="https://github.com/abap-documents/app-document-studio/releases/download/v0.8.0/Studio-Offline-v0.8.0.zip">Offline Studio and editors (ZIP)</a> · <a href="https://github.com/abap-documents/app-document-studio/releases/download/v0.4.1/Studio-Demo.webm">Watch the demo (WebM)</a> · <a href="https://github.com/abap-documents/templates/releases/download/v0.7.0/Business-Templates-v0.7.0.zip">Download English templates (ZIP)</a> · <a href="https://github.com/abap-documents/templates/releases/download/v0.5.0/ABAP-Documents-Prozesse-2027.1.zip">10 worked examples (German ZIP)</a></p>
+    <p><a href="https://github.com/abap-documents/app-document-studio/releases/download/v0.8.0/Studio-Offline-v0.8.0.zip">Offline Studio and editors (ZIP)</a> · <a href="https://github.com/abap-documents/app-document-studio/releases/download/v0.4.1/Studio-Demo.webm">Watch the demo (WebM)</a> · <a href="https://github.com/abap-documents/templates/releases/download/v0.7.0/Business-Templates-v0.7.0.zip">Download English templates (ZIP)</a> · <a href="https://github.com/abap-documents/templates/tree/main/letters">30 business letters (Word and PDF)</a></p>
     <a href="/app-branding-editor/">Design a profile</a> · <a href="/app-document-studio/projects.html?template=quotation-ready">Create an order</a> · <a href="#collection">Browse 25 packs</a>
   </section>
   <section aria-labelledby="workflows"><h2 id="workflows">From layout to delivery</h2>
-  <p><a href="/app-pdf-form-editor/">Fixed PDF forms</a> · <a href="/app-pdf-form-editor/dynamic.html">Dynamic layouts</a> · <a href="/app-document-studio/flow.html">Open deliveries</a> · <a href="/app-document-archive/">Document archive</a> · <a href="/app-output-manager/">Output manager</a></p>
+  <p><a href="/app-pdf-form-editor/">Fixed PDF forms</a> · <a href="/app-pdf-form-editor/dynamic.html">Dynamic layouts</a> · <a href="/app-document-studio/flow.html">Open deliveries</a> · <a href="/app-document-archive/">Document archive</a> · <a href="/app-document-archive/output-manager/">Output manager</a></p>
   <p>Design a form, review unbilled deliveries and approve a local revision. The queue simulates delivery and retries. Use fictional data only.</p>
   <a href="https://github.com/abap-documents/integration-tests/releases/latest">Release matrix, ABAP source SDK and test reports</a></section>
   <section aria-labelledby="install">
@@ -211,7 +211,7 @@
     <label>Search tools, examples and libraries <input type="search" id="search" placeholder="Word, invoice, label…"></label> <output id="count"></output>
     <p>Try the browser demos with sample data. <a href="/docs/get-started/apps.html">Installation and compatibility</a></p>
     <ul class="grid gallery">
-      <li><div class="card"><h3><a href="/app-branding-editor/">app-branding-editor</a></h3><p>Design a profile, preview a table and export JSON or ABAP.</p></div></li>
+      <li><div class="card"><h3><a href="/app-branding-editor/">Brand studio</a></h3><p>Design a profile, preview a table and export JSON or ABAP.</p></div></li>
       <li><div class="card"><h3><a href="/app-document-studio/">Document Studio</a></h3><p>Open tools, star templates and compare two language versions of a text.</p></div></li>
       <li><div class="card"><h3><a href="/app-pdf-form-editor/">PDF form editor</a></h3><p>Design PDF forms in the browser.</p></div></li>
       <li><div class="card"><h3><a href="/app-docx-template-editor/">Word templates</a></h3><p>Inspect fields, generate ABAP types and fill a delivery note.</p></div></li>
@@ -227,42 +227,42 @@
     <ul class="grid gallery">
       <li><div class="card">
         <img class="preview" src="examples/zugferd.png" alt="Invoice with embedded XML preview">
-        <h3><a href="https://github.com/abap-documents/samples/blob/1daaaed78c843c2e5573146c70199af7444c9287/src/zabapdoc_cl_adoc_smp_zugferd.clas.abap">Invoice with embedded XML</a></h3>
+        <h3><a href="https://github.com/abap-documents/samples/blob/e346097fb730b0baaffa147ef551a7a55b62de84/src/zabapdoc_cl_adoc_smp_zugferd.clas.abap">Invoice with embedded XML</a></h3>
         <p>ZUGFeRD · PDF/A</p>
         <code>DATA(file) = zabapdoc_cl_adoc_smp_zugferd=&gt;run( ).</code>
         <span>View ABAP source ↗</span>
       </div></li>
       <li><div class="card">
         <img class="preview" src="examples/delivery.png" alt="Delivery note preview">
-        <h3><a href="https://github.com/abap-documents/samples/blob/1daaaed78c843c2e5573146c70199af7444c9287/src/zabapdoc_cl_adoc_smp_delivery.clas.abap">Delivery note</a></h3>
+        <h3><a href="https://github.com/abap-documents/samples/blob/e346097fb730b0baaffa147ef551a7a55b62de84/src/zabapdoc_cl_adoc_smp_delivery.clas.abap">Delivery note</a></h3>
         <p>PDF · Table over multiple pages</p>
         <code>DATA(file) = zabapdoc_cl_adoc_smp_delivery=&gt;run( ).</code>
         <span>View ABAP source ↗</span>
       </div></li>
       <li><div class="card">
         <img class="preview" src="examples/docx.png" alt="Order confirmation preview">
-        <h3><a href="https://github.com/abap-documents/samples/blob/1daaaed78c843c2e5573146c70199af7444c9287/src/zabapdoc_cl_adoc_smp_docx.clas.abap">Order confirmation</a></h3>
+        <h3><a href="https://github.com/abap-documents/samples/blob/e346097fb730b0baaffa147ef551a7a55b62de84/src/zabapdoc_cl_adoc_smp_docx.clas.abap">Order confirmation</a></h3>
         <p>Word · Repeating rows</p>
         <code>DATA(file) = zabapdoc_cl_adoc_smp_docx=&gt;run( ).</code>
         <span>View ABAP source ↗</span>
       </div></li>
       <li><div class="card">
         <img class="preview" src="examples/label-preview.png" alt="Shipping label preview">
-        <h3><a href="https://github.com/abap-documents/samples/blob/1daaaed78c843c2e5573146c70199af7444c9287/src/zabapdoc_cl_adoc_smp_label.clas.abap">Shipping label</a></h3>
+        <h3><a href="https://github.com/abap-documents/samples/blob/e346097fb730b0baaffa147ef551a7a55b62de84/src/zabapdoc_cl_adoc_smp_label.clas.abap">Shipping label</a></h3>
         <p>ZPL · GS1-128 and QR</p>
         <code>DATA(file) = zabapdoc_cl_adoc_smp_label=&gt;run( ).</code>
         <span>View ABAP source ↗</span>
       </div></li>
       <li><div class="card">
         <img class="preview" src="examples/chart.png" alt="Quarterly report preview">
-        <h3><a href="https://github.com/abap-documents/samples/blob/1daaaed78c843c2e5573146c70199af7444c9287/src/zabapdoc_cl_adoc_smp_chart.clas.abap">Quarterly report</a></h3>
+        <h3><a href="https://github.com/abap-documents/samples/blob/e346097fb730b0baaffa147ef551a7a55b62de84/src/zabapdoc_cl_adoc_smp_chart.clas.abap">Quarterly report</a></h3>
         <p>PDF · SVG chart and table</p>
         <code>DATA(file) = zabapdoc_cl_adoc_smp_chart=&gt;run( ).</code>
         <span>View ABAP source ↗</span>
       </div></li>
       <li><div class="card">
         <img class="preview" src="examples/letter.png" alt="Business letter preview">
-        <h3><a href="https://github.com/abap-documents/samples/blob/1daaaed78c843c2e5573146c70199af7444c9287/src/zabapdoc_cl_adoc_smp_letter.clas.abap">Business letter</a></h3>
+        <h3><a href="https://github.com/abap-documents/samples/blob/e346097fb730b0baaffa147ef551a7a55b62de84/src/zabapdoc_cl_adoc_smp_letter.clas.abap">Business letter</a></h3>
         <p>PDF · Headers and footers</p>
         <code>DATA(file) = zabapdoc_cl_adoc_smp_letter=&gt;run( ).</code>
         <span>View ABAP source ↗</span>
